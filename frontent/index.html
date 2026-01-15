@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatcha Summoner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gatcha Summoner</h1>
+
+        <!-- Login Section -->
+        <div id="login-section">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username" value="testuser">
+            <input type="password" id="password" placeholder="Password" value="password123">
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="login()">Login</button>
+                <button onclick="register()" style="background-color: #3498db;">Register</button>
+            </div>
+            <p id="login-message"></p>
+        </div>
+
+        <!-- Summon Section (Hidden by default) -->
+        <div id="summon-section" style="display: none;">
+            <div class="user-header">
+                <h2>Welcome, <span id="display-username"></span>!</h2>
+                <div class="level-info">
+                    <span id="level-indicator">Lvl 1</span>
+                    <button class="xp-btn" onclick="addXp()">+10 XP</button>
+                </div>
+            </div>
+            
+            <div class="xp-bar-container">
+                <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%;"></div>
+                <span id="xp-text" class="xp-text">0 / 50 XP</span>
+            </div>
+
+            <div class="actions">
+                <button id="summon-btn" onclick="summonMonster()">SUMMON MONSTER</button>
+                <button id="inventory-btn" onclick="fetchInventory()">MY INVENTORY</button>
+                <button id="combat-btn" onclick="showCombatUI()" style="background-color: #e74c3c;">COMBAT</button>
+            </div>
+            
+            <div id="combat-ui" style="display: none; margin-top: 20px;">
+                <h3>Combat Arena</h3>
+                <div class="combat-selectors">
+                    <select id="monster1-select">
+                        <option value="">Select Monster 1</option>
+                    </select>
+                    <span>VS</span>
+                    <select id="monster2-select">
+                        <option value="">Select Monster 2</option>
+                    </select>
+                </div>
+                <button onclick="startCombat()" style="background-color: #c0392b; font-size: 1.2rem; padding: 10px 30px; margin-top: 15px;">FIGHT!</button>
+                
+                <div id="combat-logs" class="logs-container" style="display: none;"></div>
+            </div>
+
+            <div id="result-area">
+                <!-- Summon result or Inventory will appear here -->
+            </div>
+            
+            <button onclick="logout()" style="background-color: #e74c3c; margin-top: 30px;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Delete Monster?</h3>
+            <p>Are you sure you want to remove this monster from your inventory? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button onclick="cancelDelete()" style="background-color: #95a5a6;">Cancel</button>
+                <button onclick="confirmDelete()" style="background-color: #c0392b;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename Modal -->
+    <div id="rename-modal" class="modal">
+        <div class="modal-content">
+            <h3>Rename Monster</h3>
+            <input type="text" id="new-monster-name" placeholder="Enter new name">
+            <div class="modal-actions">
+                <button onclick="cancelRename()" style="background-color: #95a5a6;">Cancel</button>
+                <button onclick="confirmRename()" style="background-color: #27ae60;">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
